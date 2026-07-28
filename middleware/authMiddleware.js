@@ -2,25 +2,34 @@ const jwt = require("jsonwebtoken");
 
 const authMiddleware = (req, res, next) => {
   try {
-    // Header se token lena
-    const token = req.header("Authorization");
+    // Authorization header lena
+    const authHeader = req.header("Authorization");
 
-    // Agar token nahi hai
-    if (!token) {
+    // Agar header nahi hai
+    if (!authHeader) {
       return res.status(401).json({
         message: "Access Denied! No Token Provided",
       });
     }
 
-    // Token verify karna
+    // Bearer token alag karna
+    const token = authHeader.split(" ")[1];
+
+    if (!token) {
+      return res.status(401).json({
+        message: "Invalid Token Format",
+      });
+    }
+
+    // Verify token
     const verified = jwt.verify(token, process.env.JWT_SECRET);
 
-    // User ki info request me save karna
     req.user = verified;
 
-    // Next route par jana
     next();
   } catch (error) {
+    console.log(error);
+
     return res.status(401).json({
       message: "Invalid Token",
     });

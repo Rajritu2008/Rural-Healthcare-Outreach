@@ -8,17 +8,10 @@ const connectDB = async () => {
 
     console.log("✅ Connected");
     console.log(conn.connection.host);
-  } catch (err) {
-    console.log("❌ ERROR NAME:", err.name);
-    console.log("❌ MESSAGE:", err.message);
-
-    if (err.cause) {
-      console.log("CAUSE:", err.cause);
-    }
-
-    if (err.reason) {
-      console.log("REASON:", err.reason);
-    }
+  } catch (error) {
+    console.error("❌ MongoDB Connection Error:");
+    console.error(error);
+    process.exit(1);
   }
 };
 
